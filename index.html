@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Electrical & Electronics Engineering</title>
+<style>
+  :root{
+    --blue-dark:#0b3d91;
+    --blue-main:#1565c0;
+    --blue-light:#e3f2fd;
+    --white:#ffffff;
+    --gray-text:#333;
+    --shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Segoe UI', Arial, sans-serif;
+    color:var(--gray-text);
+    background:var(--white);
+    line-height:1.6;
+  }
+  header{
+    position:sticky;top:0;z-index:100;
+    background:var(--blue-dark);
+    color:var(--white);
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 30px;
+    box-shadow:var(--shadow);
+  }
+  header .logo{font-size:1.3rem;font-weight:700;letter-spacing:0.5px;}
+  nav ul{list-style:none;display:flex;gap:22px;}
+  nav a{
+    color:var(--white);text-decoration:none;font-weight:500;
+    padding:6px 4px;border-bottom:2px solid transparent;
+    transition:all 0.25s ease;
+  }
+  nav a:hover{border-bottom:2px solid var(--white);color:#dceeff;}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+  .hamburger span{width:26px;height:3px;background:var(--white);border-radius:2px;}
+
+  section{padding:60px 8%;}
+  section h2{
+    color:var(--blue-dark);font-size:1.8rem;margin-bottom:20px;
+    border-left:5px solid var(--blue-main);padding-left:12px;
+  }
+
+  #home{
+    background:linear-gradient(135deg,var(--blue-light),var(--white));
+    text-align:center;padding:90px 8%;
+  }
+  #home h1{font-size:2.5rem;color:var(--blue-dark);margin-bottom:14px;}
+  #home p{font-size:1.1rem;max-width:650px;margin:0 auto;color:#555;}
+
+  .card-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:22px;margin-top:20px;
+  }
+  .card{
+    background:var(--white);
+    border:1px solid #dbe9fb;
+    border-radius:14px;
+    padding:22px;
+    box-shadow:var(--shadow);
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:0 8px 20px rgba(21,101,192,0.2);}
+  .card h3{color:var(--blue-main);margin-bottom:8px;font-size:1.15rem;}
+  .card p{font-size:0.95rem;color:#555;}
+  .icon{font-size:2rem;margin-bottom:10px;display:block;}
+
+  #contact form{
+    max-width:500px;display:flex;flex-direction:column;gap:14px;
+  }
+  #contact input, #contact textarea{
+    padding:12px 14px;border:1px solid #cfe0f7;border-radius:10px;
+    font-size:1rem;font-family:inherit;
+  }
+  #contact input:focus, #contact textarea:focus{
+    outline:none;border-color:var(--blue-main);
+    box-shadow:0 0 0 3px rgba(21,101,192,0.15);
+  }
+  #contact button, .calc-btns button{
+    background:var(--blue-main);color:var(--white);border:none;
+    padding:12px 20px;border-radius:10px;font-size:1rem;cursor:pointer;
+    transition:background 0.25s ease;
+  }
+  #contact button:hover, .calc-btns button:hover{background:var(--blue-dark);}
+  #formMsg{font-weight:600;color:var(--blue-dark);margin-top:6px;}
+
+  footer{
+    background:var(--blue-dark);color:var(--white);
+    text-align:center;padding:18px;font-size:0.9rem;
+  }
+
+  /* Calculator styles */
+  .calc-card{
+    background:var(--blue-light);
+    border-radius:16px;
+    padding:26px;
+    box-shadow:var(--shadow);
+    margin-top:18px;
+  }
+  .calc-card h3{color:var(--blue-dark);margin-bottom:6px;}
+  .calc-sub{color:#555;font-size:0.9rem;margin-bottom:16px;}
+  .unknown-select{
+    display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;
+  }
+  .unknown-select label{
+    background:var(--white);border:1px solid #cfe0f7;border-radius:10px;
+    padding:8px 14px;cursor:pointer;font-size:0.92rem;
+    transition:all 0.2s ease;
+  }
+  .unknown-select input{margin-right:6px;}
+  .unknown-select label.active{
+    background:var(--blue-main);color:var(--white);border-color:var(--blue-main);
+  }
+  .calc-inputs{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:14px;margin-bottom:16px;
+  }
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field label{font-size:0.9rem;font-weight:600;color:var(--blue-dark);}
+  .field input{
+    padding:10px 12px;border-radius:8px;border:1px solid #cfe0f7;
+    font-size:1rem;background:var(--white);
+  }
+  .field input:disabled{background:#eef2f7;color:#999;cursor:not-allowed;}
+  .calc-btns{display:flex;gap:12px;margin-bottom:14px;}
+  .calc-btns .clear-btn{background:#90a4ae;}
+  .calc-btns .clear-btn:hover{background:#78909c;}
+  .result-box{
+    background:var(--white);border:1px solid #cfe0f7;border-radius:12px;
+    padding:16px 18px;display:none;
+  }
+  .result-box.show{display:block;}
+  .result-answer{font-size:1.25rem;font-weight:700;color:var(--blue-dark);margin-bottom:8px;}
+  .result-formula{font-size:0.95rem;color:#444;margin-bottom:8px;}
+  .result-steps{font-size:0.92rem;color:#555;background:var(--blue-light);
+    border-radius:8px;padding:10px 12px;white-space:pre-line;}
+  .error-box{
+    display:none;background:#fdecea;color:#b71c1c;border:1px solid #f5c6cb;
+    border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:0.92rem;
+  }
+  .error-box.show{display:block;}
+
+  @media(max-width:768px){
+    nav ul{
+      position:absolute;top:60px;right:0;background:var(--blue-dark);
+      flex-direction:column;width:200px;padding:14px;
+      display:none;
+    }
+    nav ul.open{display:flex;}
+    .hamburger{display:flex;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">⚡ EEE Hub</div>
+  <nav>
+    <ul id="navMenu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#basics">Electrical Basics</a></li>
+      <li><a href="#components">Components</a></li>
+      <li><a href="#calculators">Calculators</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<section id="home">
+  <h1>Electrical & Electronics Engineering</h1>
+  <p>Welcome to a simple, beginner-friendly space to learn core electrical concepts, explore common components, and use handy calculators to solve everyday circuit problems.</p>
+</section>
+
+<section id="about">
+  <h2>About EEE</h2>
+  <p>Electrical and Electronics Engineering (EEE) is a branch of engineering that deals with the study and application of electricity, electronics, and electromagnetism. It covers everything from power generation and distribution to designing circuits, devices, and control systems that power modern technology.</p>
+</section>
+
+<section id="basics">
+  <h2>Electrical Basics</h2>
+  <div class="card-grid">
+    <div class="card"><span class="icon">🔋</span><h3>Voltage</h3><p>The electrical pressure that pushes current through a circuit, measured in volts (V).</p></div>
+    <div class="card"><span class="icon">➡️</span><h3>Current</h3><p>The flow rate of electric charge through a conductor, measured in amperes (A).</p></div>
+    <div class="card"><span class="icon">🚧</span><h3>Resistance</h3><p>Opposition to current flow in a material, measured in ohms (Ω).</p></div>
+    <div class="card"><span class="icon">💡</span><h3>Power</h3><p>The rate of energy transfer in a circuit, measured in watts (W).</p></div>
+    <div class="card"><span class="icon">〰️</span><h3>AC</h3><p>Alternating Current — current that periodically reverses direction, used in mains power.</p></div>
+    <div class="card"><span class="icon">➖</span><h3>DC</h3><p>Direct Current — current that flows in a single, constant direction, used in batteries.</p></div>
+  </div>
+</section>
+
+<section id="components">
+  <h2>Common Components</h2>
+  <div class="card-grid">
+    <div class="card"><span class="icon">🎛️</span><h3>Resistor</h3><p>Limits or controls the flow of current in a circuit.</p></div>
+    <div class="card"><span class="icon">🔌</span><h3>Capacitor</h3><p>Stores electrical energy temporarily in an electric field.</p></div>
+    <div class="card"><span class="icon">🌀</span><h3>Inductor</h3><p>Stores energy in a magnetic field when current flows through it.</p></div>
+    <div class="card"><span class="icon">🔺</span><h3>Diode</h3><p>Allows current to flow in only one direction.</p></div>
+    <div class="card"><span class="icon">💡</span><h3>LED</h3><p>A diode that emits light when current passes through it.</p></div>
+    <div class="card"><span class="icon">🔻</span><h3>Transistor</h3><p>Amplifies or switches electronic signals and power.</p></div>
+    <div class="card"><span class="icon">🧲</span><h3>Transformer</h3><p>Transfers electrical energy between circuits, changing voltage levels.</p></div>
+  </div>
+</section>
+
+<section id="calculators">
+  <h2>Find Unknown Value Calculators</h2>
+
+  <!-- Ohm's Law Calculator -->
+  <div class="calc-card">
+    <h3>Ohm's Law Calculator</h3>
+    <p class="calc-sub">Relates Voltage (V), Current (I), and Resistance (R): V = I × R</p>
+    <div class="unknown-select" id="ohmSelect">
+      <label class="active"><input type="radio" name="ohmUnknown" value="V" checked> Voltage (V)</label>
+      <label><input type="radio" name="ohmUnknown" value="I"> Current (I)</label>
+      <label><input type="radio" name="ohmUnknown" value="R"> Resistance (R)</label>
+    </div>
+    <div class="calc-inputs">
+      <div class="field"><label>Voltage (V)</label><input type="number" id="ohmV" step="any" placeholder="e.g. 12"></div>
+      <div class="field"><label>Current (I) in A</label><input type="number" id="ohmI" step="any" placeholder="e.g. 2"></div>
+      <div class="field"><label>Resistance (R) in Ω</label><input type="number" id="ohmR" step="any" placeholder="e.g. 6"></div>
+    </div>
+    <div class="error-box" id="ohmError"></div>
+    <div class="calc-btns">
+      <button onclick="calcOhm()">Calculate</button>
+      <button class="clear-btn" onclick="clearOhm()">Clear</button>
+    </div>
+    <div class="result-box" id="ohmResult">
+      <div class="result-answer" id="ohmAnswer"></div>
+      <div class="result-formula" id="ohmFormula"></div>
+      <div class="result-steps" id="ohmSteps"></div>
+    </div>
+  </div>
+
+  <!-- Power Calculator -->
+  <div class="calc-card">
+    <h3>Power Calculator</h3>
+    <p class="calc-sub">Relates Power (P), Voltage (V), and Current (I): P = V × I</p>
+    <div class="unknown-select" id="powSelect">
+      <label class="active"><input type="radio" name="powUnknown" value="P" checked> Power (P)</label>
+      <label><input type="radio" name="powUnknown" value="V"> Voltage (V)</label>
+      <label><input type="radio" name="powUnknown" value="I"> Current (I)</label>
+    </div>
+    <div class="calc-inputs">
+      <div class="field"><label>Power (P) in W</label><input type="number" id="powP" step="any" placeholder="e.g. 24"></div>
+      <div class="field"><label>Voltage (V)</label><input type="number" id="powV" step="any" placeholder="e.g. 12"></div>
+      <div class="field"><label>Current (I) in A</label><input type="number" id="powI" step="any" placeholder="e.g. 2"></div>
+    </div>
+    <div class="error-box" id="powError"></div>
+    <div class="calc-btns">
+      <button onclick="calcPower()">Calculate</button>
+      <button class="clear-btn" onclick="clearPower()">Clear</button>
+    </div>
+    <div class="result-box" id="powResult">
+      <div class="result-answer" id="powAnswer"></div>
+      <div class="result-formula" id="powFormula"></div>
+      <div class="result-steps" id="powSteps"></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <form id="contactForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="email" id="email" placeholder="Your Email" required>
+    <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+  <p id="formMsg"></p>
+</section>
+
+<footer>© 2026 Electrical & Electronics Engineering</footer>
+
+<script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.getElementById('navMenu');
+  hamburger.addEventListener('click', () => navMenu.classList.toggle('open'));
+  document.querySelectorAll('#navMenu a').forEach(a=>{
+    a.addEventListener('click', ()=> navMenu.classList.remove('open'));
+  });
+
+  // Contact form (front-end only, no backend)
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('formMsg').textContent = "Thank you! Your message has been noted.";
+    this.reset();
+  });
+
+  /* ---------- Helper: enable/disable inputs based on chosen unknown ---------- */
+  function setupUnknownToggle(selectorName, fieldMap, containerId){
+    const radios = document.querySelectorAll(`input[name="${selectorName}"]`);
+    radios.forEach(radio=>{
+      radio.addEventListener('change', ()=>{
+        document.querySelectorAll(`#${containerId} label`).forEach(l=>l.classList.remove('active'));
+        radio.closest('label').classList.add('active');
+        Object.keys(fieldMap).forEach(key=>{
+          const input = document.getElementById(fieldMap[key]);
+          input.disabled = (key === radio.value);
+          if(input.disabled) input.value = '';
+        });
+      });
+    });
+  }
+
+  setupUnknownToggle('ohmUnknown', {V:'ohmV', I:'ohmI', R:'ohmR'}, 'ohmSelect');
+  setupUnknownToggle('powUnknown', {P:'powP', V:'powV', I:'powI'}, 'powSelect');
+
+  // init disabled state on load
+  document.getElementById('ohmV').disabled = true;
+  document.getElementById('powP').disabled = true;
+
+  function getUnknown(name){
+    return document.querySelector(`input[name="${name}"]:checked`).value;
+  }
+
+  function showError(boxId, msg){
+    const box = document.getElementById(boxId);
+    box.textContent = msg;
+    box.classList.add('show');
+  }
+  function clearError(boxId){
+    const box = document.getElementById(boxId);
+    box.textContent='';
+    box.classList.remove('show');
+  }
+
+  function validateNumber(val, fieldName, allowZero=false){
+    if(val === '' || val === null || isNaN(val)){
+      return `${fieldName} must be a valid number.`;
+    }
+    const num = parseFloat(val);
+    if(num < 0){
+      return `${fieldName} cannot be negative.`;
+    }
+    if(!allowZero && num === 0){
+      return `${fieldName} cannot be zero (division by zero).`;
+    }
+    return null;
+  }
+
+  /* ---------- Ohm's Law Calculator ---------- */
+  function calcOhm(){
+    clearError('ohmError');
+    document.getElementById('ohmResult').classList.remove('show');
+    const unknown = getUnknown('ohmUnknown');
+    const V = document.getElementById('ohmV').value;
+    const I = document.getElementById('ohmI').value;
+    const R = document.getElementById('ohmR').value;
+
+    let errs = [];
+    if(unknown !== 'V'){ const e = validateNumber(V,'Voltage', true); if(e) errs.push(e); }
+    if(unknown !== 'I'){ const e = validateNumber(I,'Current'); if(e) errs.push(e); }
+    if(unknown !== 'R'){ const e = validateNumber(R,'Resistance'); if(e) errs.push(e); }
+
+    if(errs.length){ showError('ohmError', errs.join(' ')); return; }
+
+    let answer, formula, steps;
+    const v = parseFloat(V), i = parseFloat(I), r = parseFloat(R);
+
+    if(unknown === 'V'){
+      answer = i * r;
+      formula = "V = I × R";
+      steps = `V = I × R\nV = ${i} × ${r}\nV = ${answer.toFixed(4)} V`;
+      showOhmResult(`Voltage (V) = ${answer.toFixed(4)} V`, formula, steps);
+    } else if(unknown === 'I'){
+      answer = v / r;
+      formula = "I = V ÷ R";
+      steps = `I = V ÷ R\nI = ${v} ÷ ${r}\nI = ${answer.toFixed(4)} A`;
+      showOhmResult(`Current (I) = ${answer.toFixed(4)} A`, formula, steps);
+    } else {
+      answer = v / i;
+      formula = "R = V ÷ I";
+      steps = `R = V ÷ I\nR = ${v} ÷ ${i}\nR = ${answer.toFixed(4)} Ω`;
+      showOhmResult(`Resistance (R) = ${answer.toFixed(4)} Ω`, formula, steps);
+    }
+  }
+
+  function showOhmResult(answer, formula, steps){
+    document.getElementById('ohmAnswer').textContent = answer;
+    document.getElementById('ohmFormula').textContent = "Formula used: " + formula;
+    document.getElementById('ohmSteps').textContent = steps;
+    document.getElementById('ohmResult').classList.add('show');
+  }
+
+  function clearOhm(){
+    ['ohmV','ohmI','ohmR'].forEach(id=>document.getElementById(id).value='');
+    clearError('ohmError');
+    document.getElementById('ohmResult').classList.remove('show');
+    document.querySelector('input[name="ohmUnknown"][value="V"]').checked = true;
+    document.querySelectorAll('#ohmSelect label').forEach(l=>l.classList.remove('active'));
+    document.querySelector('#ohmSelect label').classList.add('active');
+    document.getElementById('ohmV').disabled = true;
+    document.getElementById('ohmI').disabled = false;
+    document.getElementById('ohmR').disabled = false;
+  }
+
+  /* ---------- Power Calculator ---------- */
+  function calcPower(){
+    clearError('powError');
+    document.getElementById('powResult').classList.remove('show');
+    const unknown = getUnknown('powUnknown');
+    const P = document.getElementById('powP').value;
+    const V = document.getElementById('powV').value;
+    const I = document.getElementById('powI').value;
+
+    let errs = [];
+    if(unknown !== 'P'){ const e = validateNumber(P,'Power', true); if(e) errs.push(e); }
+    if(unknown !== 'V'){ const e = validateNumber(V,'Voltage', true); if(e) errs.push(e); }
+    if(unknown !== 'I'){ const e = validateNumber(I,'Current'); if(e) errs.push(e); }
+
+    if(errs.length){ showError('powError', errs.join(' ')); return; }
+
+    let answer, formula, steps;
+    const p = parseFloat(P), v = parseFloat(V), i = parseFloat(I);
+
+    if(unknown === 'P'){
+      answer = v * i;
+      formula = "P = V × I";
+      steps = `P = V × I\nP = ${v} × ${i}\nP = ${answer.toFixed(4)} W`;
+      showPowResult(`Power (P) = ${answer.toFixed(4)} W`, formula, steps);
+    } else if(unknown === 'V'){
+      answer = p / i;
+      formula = "V = P ÷ I";
+      steps = `V = P ÷ I\nV = ${p} ÷ ${i}\nV = ${answer.toFixed(4)} V`;
+      showPowResult(`Voltage (V) = ${answer.toFixed(4)} V`, formula, steps);
+    } else {
+      answer = p / v;
+      formula = "I = P ÷ V";
+      steps = `I = P ÷ V\nI = ${p} ÷ ${v}\nI = ${answer.toFixed(4)} A`;
+      showPowResult(`Current (I) = ${answer.toFixed(4)} A`, formula, steps);
+    }
+  }
+
+  function showPowResult(answer, formula, steps){
+    document.getElementById('powAnswer').textContent = answer;
+    document.getElementById('powFormula').textContent = "Formula used: " + formula;
+    document.getElementById('powSteps').textContent = steps;
+    document.getElementById('powResult').classList.add('show');
+  }
+
+  function clearPower(){
+    ['powP','powV','powI'].forEach(id=>document.getElementById(id).value='');
+    clearError('powError');
+    document.getElementById('powResult').classList.remove('show');
+    document.querySelector('input[name="powUnknown"][value="P"]').checked = true;
+    document.querySelectorAll('#powSelect label').forEach(l=>l.classList.remove('active'));
+    document.querySelector('#powSelect label').classList.add('active');
+    document.getElementById('powP').disabled = true;
+    document.getElementById('powV').disabled = false;
+    document.getElementById('powI').disabled = false;
+  }
+</script>
+
+</body>
+</html>
